@@ -77,8 +77,8 @@ test("applyFastSpeed never throws on non-object payloads", () => {
   assert.doesNotThrow(() => applyFastSpeed("raw", true));
 });
 
-test("defaultInteractiveThinkingLevel keeps human turns light by provider", () => {
-  assert.equal(defaultInteractiveThinkingLevel({ provider: "anthropic", api: "anthropic-messages" }), "low");
+test("defaultInteractiveThinkingLevel gives Anthropic human turns high effort", () => {
+  assert.equal(defaultInteractiveThinkingLevel({ provider: "anthropic", api: "anthropic-messages" }), "high");
   assert.equal(defaultInteractiveThinkingLevel({ provider: "openai", api: "openai-responses" }), "auto");
 });
 
@@ -93,14 +93,14 @@ test("auto resets a reused Anthropic session to its interactive default", () => 
   const session = {
     state: {
       model: { provider: "anthropic", api: "anthropic-messages" },
-      thinkingLevel: "high",
+      thinkingLevel: "low",
     },
     setThinkingLevel(level: string) {
       this.state.thinkingLevel = level;
     },
   };
   applyTurnEffort(session as never, "auto");
-  assert.equal(session.state.thinkingLevel, "low");
+  assert.equal(session.state.thinkingLevel, "high");
 });
 
 const ASTRA = getRequiredModel("gpt-6-astra", false) as Model<Api>;

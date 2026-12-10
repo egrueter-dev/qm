@@ -20,5 +20,5 @@ export function effortLabel(level: EffortLevel): string {
 
 export function defaultEffortForModel(model: Model<Api> | undefined): EffortLevel {
   const provider = String(model?.provider ?? model?.api ?? "").toLowerCase();
-  return provider.includes("anthropic") ? "low" : "auto";
+  return provider.includes("anthropic") ? "high" : "auto";
 }

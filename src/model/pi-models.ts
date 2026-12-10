@@ -433,7 +433,7 @@ export const FAST_MODE_MODEL_IDS: readonly string[] = MODEL_REGISTRY.filter((m) 
 
 export function defaultInteractiveThinkingLevel(model: Pick<PiModel, "api" | "provider">): string {
   const provider = String(model.provider ?? model.api ?? "").toLowerCase();
-  return provider.includes("anthropic") ? "low" : "auto";
+  return provider.includes("anthropic") ? "high" : "auto";
 }
 
 export const DEFAULT_AGENT_INPUT_USD_PER_MTOK = 5;
